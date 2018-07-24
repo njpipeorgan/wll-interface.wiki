@@ -36,4 +36,28 @@ and in Wolfram Language, this function is loaded as
 
 ## Tensor types 
 
+*wll-interface* provides a template class `tensor` to handle all *LibraryLink* tensor objects and it is easy to use. To avoid potential name collisions, `tensor` class is placed under `wll` namespace (so does other wll-interface classes and functions). 
 
+### Type and rank
+
+A tensor has two fixed properties: the **type** of its elements, and the **rank**. They are considered fixed because they are determined at compile time, *i.e.* we have to decide the element type and the rank when we are writing C++ code.
+
+A tensor with element type `T` and rank `R` has type `wll::tensor<T, R>`. For example, a matrix of integers has type `wll::tensor<int, 2>`. Since low-rank tensors are being used most frequently, *wll-interface* defines `wll::list<T>` to be `wll::tensor<T, 1>`, and defines `wll::matrix<T>` to be `wll::tensor<T, 2>`. 
+
+The following C++ code declares a function *sum* that takes a list of real numbers, and return a single real number: 
+
+    double sum(wll::list<double> input);
+
+or equivalently:
+
+    double sum(wll::tensor<double, 1> input);
+
+### Dimensions
+
+A tensor also has the dimensions as its property. We can construct the tensor by explicitly giving the dimenions, *e.g.*
+
+    wll::tensor<int, 3> my_tensor({4, 6, 2}); 
+
+declares a 3-dimensional tensor of integers with dimensions 4×6×2 and initializes it with zeros. 
+
+In addition, when a tensor is passed from Wolfram Language, *wll-interface* will fetch its dimensions using *LibraryLink* APIs, and construct the tensor. For instance, if a tensor of 10 real numbers is passed from Wolfram Language to our `sum` function in the previous section, `input` will be automatically initialized to store those 10 real numbers.
