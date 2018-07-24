@@ -22,7 +22,7 @@ For example, if you install *Mathematica* under `C:\Program Files\Wolfram Resear
 `/std:c++17 /I "C:\Program Files\Wolfram Research\Mathematica\11.3\SystemFiles\IncludeFiles\C"` 
 7. Click **OK** button to save all changes.  
 
-## Write and compile the function
+## Code and compile
 
 In the **Solution Explorer** window, click **Source Files > function.cpp** to open it. Enter the following code. 
 
