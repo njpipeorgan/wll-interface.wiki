@@ -11,7 +11,7 @@ First, we create a empty project in VS2017.
 
 Second, we manage the properties of our project and include *wll-interface* into the project.
 
-1. Download *wll_interface.h*, and save it to the *Mathematica* C/C++ IncludeFiles directory ([Where is this directory?](#faq)).
+1. Download *wll_interface.h*, and save it to the *Mathematica* C/C++ IncludeFiles directory ([Where is this directory?](https://github.com/njpipeorgan/wll-interface/wiki/FAQ/#where-is-mathematica-cc-includefiles-directory)).
 2. Choose **Project > MyLibraryLinkProject Properties...** to open the **Property Pages** dialog box. 
 3. On the top of the dialog box, choose **All Configuration** in the **Configuration** drop-down list, and **x64** in the **Platform** drop-down list. 
 4. Click **Configuration Manager...** button, and choose **Debug** for **Active Solution Configuration**, and **x64** for **Active Solution Platform**. Then click **Close** button. 
