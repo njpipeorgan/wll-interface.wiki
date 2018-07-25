@@ -4,5 +4,7 @@
   * [Code and compile](https://github.com/njpipeorgan/wll-interface/wiki/Walk-through#code-and-compile)
   * [Load the library](https://github.com/njpipeorgan/wll-interface/wiki/Walk-through#load-the-library)
 * [Type Specification](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification)
+  * [Scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#scalar-types)
+  * [Tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#tensor-types)
 * [Examples](https://github.com/njpipeorgan/wll-interface/wiki/Examples)
 * [FAQ](https://github.com/njpipeorgan/wll-interface/wiki/FAQ)
