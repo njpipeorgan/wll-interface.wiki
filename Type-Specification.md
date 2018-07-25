@@ -61,3 +61,11 @@ A tensor also has the dimensions as its property. We can construct the tensor by
 declares a 3-dimensional tensor of integers with dimensions 4×6×2 and initializes it with zeros. 
 
 In addition, when a tensor is passed from Wolfram Language, *wll-interface* will fetch its dimensions using *LibraryLink* APIs, and construct the tensor. For instance, if a tensor of 10 real numbers is passed from Wolfram Language to our `sum` function in the previous section, `input` will be automatically initialized to store those 10 real numbers.
+
+### Accessing
+
+Once we have a tensor, we need to get access to its elements by indices. For `wll::tensor` objects, accessing is done by parenthesis, and [zero-based numbering](https://en.wikipedia.org/wiki/Zero-based_numbering "Zero-based numbering -Wikipedia") (C style) is used. Note that Wolfram Language uses one-based numbering. 
+
+For example, if we have a `wll::list` named `mylist`, the 5th element in this list is represented by `mylist(4)`. If we have a `wll::matrix` named `mymatrix`, the *i*-th row *j*-th column element in this matrix is represented by `mymatrix(i-1,j-1)`. 
+
+Similar to C++ standard library containers, *wll-interface* offers `.at` method for the tensors, *i.e.* `t.at(i,j)` has the same meaning as `t(i,j)`. Further more, negative indices are valid in *wll-interface*, where index `-i` means the *i*-th element counting from the back. 
