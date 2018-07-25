@@ -21,6 +21,7 @@ Note that the types defined in C++ and Wolfram Language do not have a one-to-one
 | `Integer`        | `mint`        | `int32_t`/`int64_t` \*  |  Other integral types \*\* |
 | `Real`           | `mreal`       | `double`                | `float`, `long double`     |
 | `Complex`        | `mcomplex`    | `std::complex<double>`  | `std::complex<T>`          |
+| `"UTF8String"`   | `char*`       | `std::string`           | `const char*`              |
 | `"Void"`         | `void`        | `void`                  |                            |
 
 \* Depends on the target platform.  
