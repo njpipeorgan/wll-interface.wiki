@@ -34,7 +34,7 @@ and in Wolfram Language, this function is loaded as
 
     multiply = LibraryFunctionLoad[(*libpath*), "wll_multiply", {Real, Integer}, Real];
 
-## Tensor types 
+# Tensor types 
 
 *wll-interface* provides a template class `tensor` to handle all *LibraryLink* tensor objects and it is easy to use. To avoid potential name collisions, `tensor` class is placed under `wll` namespace (so does other wll-interface classes and functions). 
 
