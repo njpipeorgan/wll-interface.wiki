@@ -17,11 +17,11 @@ Note that the types defined in C++ and Wolfram Language do not have a one-to-one
 
 | Wolfram Language | *LibraryLink* |  C++ no conversion      |  C++ with conversion       |
 |------------------|---------------|-------------------------|----------------------------|
-| "Boolean"        | `mbool`       | `bool`                  |                            |
-|  Integer         | `mint`        | `int32_t`/`int64_t` \*  |  Other integral types \*\* |
-|  Real            | `mreal`       | `double`                | `float`, `long double`     |
-|  Complex         | `mcomplex`    | `std::complex<double>`  | `std::complex<T>`          |
-|  "Void"          | `void`        | `void`                  |                            |
+| `"Boolean"`      | `mbool`       | `bool`                  |                            |
+| `Integer`        | `mint`        | `int32_t`/`int64_t` \*  |  Other integral types \*\* |
+| `Real`           | `mreal`       | `double`                | `float`, `long double`     |
+| `Complex`        | `mcomplex`    | `std::complex<double>`  | `std::complex<T>`          |
+| `"Void"`         | `void`        | `void`                  |                            |
 
 \* Depends on the target platform.  
 \*\* Types that satisfies `std::is_integral_v<T> == true`.
@@ -51,6 +51,10 @@ The following C++ code declares a function *sum* that takes a list of real numbe
 or equivalently:
 
     double sum(wll::tensor<double, 1> input);
+
+In Wolfram Language, a tensor type is represented by `{ElementType, Rank}`, therefore, the `sum` function is loaded as: 
+
+    LibraryFunctionLoad[(*libpath*), "wll_sum", { {Real, 1} }, Real]
 
 ### Dimensions
 
