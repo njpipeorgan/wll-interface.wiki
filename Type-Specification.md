@@ -1,4 +1,4 @@
-## Overview
+# Overview
 
 Currently, *wll-interface* support two categories of types: [scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#scalar-types) and [tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#tensor-types). Other types that are supported by *LibraryLink*, *e.g.* sparse arrays, will be added to *wll-interface* later. 
 
@@ -13,7 +13,7 @@ and in Wolfram Language, the types are indicated as the third and fourth argumen
 
 Note that the types defined in C++ and Wolfram Language do not have a one-to-one match. For instance, real number in Wolfram Language is of `Real` type, typically double precision floating-point type, which is equivalent to `double` in C++. However, `float`, single precision floating-point type, does not have a Wolfram Language counterpart. *wll-interface* solves this inconsistency by doing automatic type conversions during *LibraryLink* communications. For example, whenever a function is declared to return a `float`, *wll-interface* will first convert it to a `double`, then pass the number through *LibraryLink*. This feature frees the users from worrying about type differences and eliminates potential errors. 
 
-## Scalar types 
+# Scalar types 
 
 | Wolfram Language | *LibraryLink* |  C++ no conversion      |  C++ with conversion       |
 |------------------|---------------|-------------------------|----------------------------|
@@ -38,7 +38,7 @@ and in Wolfram Language, this function is loaded as
 
 *wll-interface* provides a template class `tensor` to handle all *LibraryLink* tensor objects and it is easy to use. To avoid potential name collisions, `tensor` class is placed under `wll` namespace (so does other wll-interface classes and functions). 
 
-### Type and rank
+## Type and rank
 
 A tensor has two fixed properties: the **type** of its elements, and the **rank**. They are considered fixed because they are determined at compile time, *i.e.* we have to decide the element type and the rank when we are writing C++ code.
 
@@ -56,7 +56,7 @@ In Wolfram Language, a tensor type is represented by `{ElementType, Rank}`, ther
 
     LibraryFunctionLoad[(*libpath*), "wll_sum", { {Real, 1} }, Real]
 
-### Dimensions
+## Dimensions
 
 A tensor also has the dimensions as its property. We can construct the tensor by explicitly giving the dimenions, *e.g.*
 
@@ -67,7 +67,7 @@ declares a 3-dimensional tensor of integers with dimensions 4×6×2 and initiali
 In addition, when a tensor is passed from Wolfram Language, *wll-interface* will fetch its dimensions using *LibraryLink* APIs, and construct the tensor. For instance, if a tensor of 10 real numbers is passed from Wolfram Language to our `sum` function in the previous section, `input` will be automatically initialized to store those 10 real numbers. 
 
 
-### Accessing
+## Accessing
 
 Once we have a tensor, we need to get access to its elements by indices. For `wll::tensor` objects, accessing is done by parenthesis, and [zero-based numbering](https://en.wikipedia.org/wiki/Zero-based_numbering "Zero-based numbering -Wikipedia") (C style) is used. Note that Wolfram Language uses one-based numbering. 
 
