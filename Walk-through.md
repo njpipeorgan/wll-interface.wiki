@@ -1,6 +1,6 @@
 We are going to write a simple math function in C++, compile it into a dynamic-link library using MSVC v19.14 (ship with [Visual Studio 2017](https://visualstudio.microsoft.com/vs/) v15.7), and load it from *Mathematica*.
 
-## Create a project
+# Create a project
 
 First, we create a empty project in VS2017.
 
@@ -22,7 +22,7 @@ For example, if you install *Mathematica* under `C:\Program Files\Wolfram Resear
 `/std:c++17 /I "C:\Program Files\Wolfram Research\Mathematica\11.3\SystemFiles\IncludeFiles\C"` 
 7. Click **OK** button to save all changes.  
 
-## Code and compile
+# Code and compile
 
 In the **Solution Explorer** window, click **Source Files > function.cpp** to open it. Enter the following code. 
 
@@ -40,7 +40,7 @@ Note that `DEFINE_WLL_FUNCTION` is a macro defined in `wll_interface.h`, which e
 
 Choose **Build > Build Solution** on the menu bar. If the compilation is successful, the path to the output library is shown in the **Output** window, as `...\...\MyLibraryLinkProject.dll`.
 
-## Load the library
+# Load the library
 
 Open *Mathematica*, then set `mylib` to the full path of the .dll file in the previous step:
 
