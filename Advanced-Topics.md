@@ -2,7 +2,7 @@ On the page, we are going to cover several advanced topics. These topics may inv
 
 # Contents
 
-* Passing the tensors by reference
+* [Passing the tensors by reference](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics/#passing-the-tensors-by-reference)
 
 
 # Topics
