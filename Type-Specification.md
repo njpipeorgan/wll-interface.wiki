@@ -4,11 +4,11 @@ Currently, *wll-interface* support two categories of types: [scalar types](https
 
 Schematically, a *LibraryLink* function takes a fixed number of arguments (zero or more), and return one result. The types of the arguments and the result have to be specified both in the C++ source code and in Wolfram Language where the function is loaded. In C++ source code, the function should be declared as
 
-    `ReturnType f(ArgumentTypes...);`  
+    ReturnType f(ArgumentTypes...);  
 
 and in Wolfram Language, the types are indicated as the third and fourth argument to `LibraryFunctionLoad`:  
 
-    `LibraryFunctionLoad[(*libpath*), (*name*), {ArgumentTypes...}, ReturnType]`.
+    LibraryFunctionLoad[(*libpath*), (*name*), {ArgumentTypes...}, ReturnType]
 
 
 Note that the types defined in C++ and Wolfram Language do not have a one-to-one match. For instance, real number in Wolfram Language is of `Real` type, typically double precision floating-point type, which is equivalent to `double` in C++. However, `float`, single precision floating-point type, does not have a Wolfram Language counterpart. *wll-interface* solves this inconsistency by doing automatic type conversions during *LibraryLink* communications. For example, whenever a function is declared to return a `float`, *wll-interface* will first convert it to a `double`, then pass the number through *LibraryLink*. This feature frees the users from worrying about type differences and eliminates potential errors. 
@@ -60,11 +60,12 @@ In Wolfram Language, a tensor type is represented by `{ElementType, Rank}`, ther
 
 A tensor also has the dimensions as its property. We can construct the tensor by explicitly giving the dimenions, *e.g.*
 
-    wll::tensor<int, 3> my_tensor({4, 6, 2}); 
+    wll::tensor<int, 3> mytensor({4, 6, 2}); 
 
-declares a 3-dimensional tensor of integers with dimensions 4×6×2 and initializes it with zeros. 
+declares a 3-dimensional tensor of integers with dimensions 4×6×2 and initializes it with zeros. To get the dimensions information of a tensor, use `.dimension(level)` method. Here `mytensor.dimension(0)` gives 4, while `mytensor.dimension(2)` gives 2. 
 
-In addition, when a tensor is passed from Wolfram Language, *wll-interface* will fetch its dimensions using *LibraryLink* APIs, and construct the tensor. For instance, if a tensor of 10 real numbers is passed from Wolfram Language to our `sum` function in the previous section, `input` will be automatically initialized to store those 10 real numbers.
+In addition, when a tensor is passed from Wolfram Language, *wll-interface* will fetch its dimensions using *LibraryLink* APIs, and construct the tensor. For instance, if a tensor of 10 real numbers is passed from Wolfram Language to our `sum` function in the previous section, `input` will be automatically initialized to store those 10 real numbers. 
+
 
 ### Accessing
 
@@ -73,3 +74,16 @@ Once we have a tensor, we need to get access to its elements by indices. For `wl
 For example, if we have a `wll::list` named `mylist`, the 5th element in this list is represented by `mylist(4)`. If we have a `wll::matrix` named `mymatrix`, the *i*-th row *j*-th column element in this matrix is represented by `mymatrix(i-1,j-1)`. 
 
 Similar to C++ standard library containers, *wll-interface* offers `.at` method for the tensors, *i.e.* `t.at(i,j)` has the same meaning as `t(i,j)`. Further more, negative indices are valid in *wll-interface*, where index `-i` means the *i*-th element counting from the back. 
+
+Now we are ready to complete our `sum` function. The C++ source code is as follows: 
+
+    #include "wll_interface.h"           // include wll-interface
+
+    double sum(wll::list<double> input)  // "input" is a list of real numbers
+    {
+        double result = 0.0;             // initialize result to zero
+        for (int i = 0; i < input.dimension(0); ++i)
+            result += input(i);
+        return result;
+    }
+    DEFINE_WLL_FUNCTION(sum)             // defines LibraryLink function "wll_sum"
