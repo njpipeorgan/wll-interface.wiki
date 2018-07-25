@@ -3,7 +3,8 @@ On the page, we are going to cover several advanced topics. These topics may inv
 # Contents
 
 * [Pass tensors by reference](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics/#pass-tensors-by-reference)
-* [`wll::tensor` resource management]()
+* [Avoid extra tensor copies](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics#avoid-extra-tensor-copies)
+* ...
 
 
 # Topics
@@ -25,7 +26,7 @@ When using *wll-interface*, we can consider Wolfram Language as a C++ caller of 
 
 In the framework of *LibraryLink* communication, tensors that are passed from Wolfram Language follow three memory management possibilities: `Automatic`, `"Constant"`, and `"Shared"`. ([Why is `Manual` ignored?]()) The following table shows how they are matched with C++ type specifications. Even though the argument passing process is more complicate through *LibraryLink*, the *pass-by-what* schematics is followed by *wll-interface*. 
 
-| Dynamic library (C++)     | Wolfram Language   | Managed by       |
+| Dynamic library (C++)     | Wolfram Language   | Owned by         |
 |---------------------------|--------------------|------------------|
 | `wll::tensor<T,R>`        | `{T,R,Automatic}`  | Wolfram Language |
 | `const wll::tensor<T,R>`  | `{T,R,"Constant"}` | Wolfram Language |
@@ -44,5 +45,24 @@ And the function is loaded as:
 
 *wll-interface* only allows the function to return a tensor by value. The reason why a tensor does not need to be returned by reference can be divided into two cases. First, if the tensor is a local variable, since local variables are destructed by the end of the function, returning references to them causes undefined behavior unless they are never used. Second, if the tensor is initially passed from Wolfram Language as a reference, there is no point to return it because the Kernel already has access to that tensor. For example, an in-place `sort` function may have a signature of `void sort(wll::list<double>&)`. 
 
-## `wll::tensor` resource management
+## Avoid extra tensor copies
+
+Copying tensors can have various degrees of impact on the performance of *LibraryLink* function. As an extreme example, ...
+
+### Resource management
+
+`wll::tensor` template class is implemented to have four resource management types, specifically, how the memory is managed. 
+
+| `memory_type` | Owned by       | Managed by (APIs)            |
+|---------------|----------------|------------------------------|
+| `owned`       | wll::tensor    | `malloc`/`free`              |
+| `proxy`       | Wolfram Kernel | --/--                        |
+| `manual`      | wll::tensor    | `MTensor_new`/`MTensor_free` |
+| `shared`      | Both           | --/`MTensor_disown`          |
+
+...
+
+### Type conversions
+
+...
 
