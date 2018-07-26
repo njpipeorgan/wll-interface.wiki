@@ -47,7 +47,9 @@ And the function is loaded as:
 
 ## Avoid extra tensor copies
 
-Copying tensors can have various degrees of impact on the performance of *LibraryLink* function. As an extreme example, ...
+Copying tensors can have various degrees of impact on the performance of *LibraryLink* functions. As an extreme example, function `part` takes a tensor and a index as position then returns the value on that position, where an extra copy of the tensor for each function call is devastating to the performance. 
+
+There are in general two techniques to avoid extra tensor copies, related to resource management in `wll::tensor` class and automatic type conversions.
 
 ### Resource management
 
