@@ -41,6 +41,8 @@ And the function is loaded as:
 
     sum = LibraryFunctionLoad[(*libpath*), "wll_sum", {{Real, 1, "Constant"}}, Real];
 
+**Caveat:** Due to a behavior in the implementation of *LibraryLink* by Wolfram Language, pass a tensor with incorrect type by reference may lead to unexpected result. [Why is the tensor not changing, when I pass it by reference?](https://github.com/njpipeorgan/wll-interface/wiki/FAQ#why-is-the-tensor-not-changing-when-i-pass-it-by-reference)
+
 ### Dynamic library → Wolfram Language
 
 *wll-interface* only allows the function to return a tensor by value. The reason why a tensor does not need to be returned by reference can be divided into two cases. First, if the tensor is a local variable, since local variables are destructed by the end of the function, returning references to them causes undefined behavior unless they are never used. Second, if the tensor is initially passed from Wolfram Language as a reference, there is no point to return it because the Kernel already has access to that tensor. For example, an in-place `sort` function may have a signature of `void sort(wll::list<double>&)`. 
