@@ -1,5 +1,3 @@
-# Overview
-
 *wll-interface* supports three categories of types: [scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#scalar-types), [tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#tensor-types), and [sparse array types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#sparse-array-types). 
 
 Schematically, a *LibraryLink* function takes a fixed number of arguments (zero or more), and return one result. The types of the arguments and the result have to be specified both in the C++ source code and in Wolfram Language where the function is loaded. In C++ source code, the function should be declared as
