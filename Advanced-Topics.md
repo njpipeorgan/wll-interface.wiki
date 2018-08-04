@@ -4,6 +4,7 @@ On the page, we are going to cover several advanced topics. These topics may inv
 
 * [Pass tensors by reference](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics/#pass-tensors-by-reference)
 * [Avoid extra tensor copies](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics#avoid-extra-tensor-copies)
+* [Access element of tensors and sparse arrays](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics#access-elements-of-tensors-and-sparse-arrays)
 * ...
 
 
@@ -59,14 +60,70 @@ There are in general two techniques to avoid extra tensor copies, related to res
 
 | `memory_type` | Owned by       | Managed by (APIs)            |
 |---------------|----------------|------------------------------|
-| `owned`       | wll::tensor    | `malloc`/`free`              |
+| `owned`       | `wll::tensor`  | `malloc`/`free`              |
 | `proxy`       | Wolfram Kernel | --/--                        |
-| `manual`      | wll::tensor    | `MTensor_new`/`MTensor_free` |
-| `shared`      | Both           | --/`MTensor_disown`          |
+| `manual`      | `wll::tensor`  | `MTensor_new`/`MTensor_free` |
+| `shared`      | both           | --/`MTensor_disown`          |
 
-...
+When we construct a tensor from an `MTensor`, we can pass the intended memory type to the constructor as the second argument, and it will behave accordingly. For example, if we construct a `wll::matrix<char>` as `shared`, an assertion failure will be triggered because Wolfram language do not have `char` as a value type. But if we construct it as 
+`proxy`, even though it is also impossible, it will be constructed as `owned`, because they cannot be distinguished. 
 
-### Type conversions
+This feature is especially useful when we want to return tensors from our *LibraryLink* functions. A `wll::tensor` is by default constructed as `owned`. When we return such a tensor from a *LibraryLink* function, `wll-interface` has to create an `MTensor` copy, then pass the `MTensor` through *LibraryLink*. By constructing tensor as `manual`, the memory of the tensor is internally managed as an `MTensor`. For example, 
 
-...
+    auto identity_matrix(size_t s)
+    {
+        wll::matrix<double> m({s, s}, memory_type::manual);
+        for (size_t i = 0; i < 10; ++i)
+            m(i, i) = 1.0;
+        return identity;
+    }
+
+Since a `manual` tensor can only be create on the C++ side, and a `manual` tensor returned from a *LibraryLink* function must be movable, the internal `MTensor` can be returned directly without copy.
+
+The only restriction is that the value type of a `manual` tensor must be, or be equivalent to, one of three `MTensor` data types, *i.e.* `mint`, `mreal`, and `mcomplex`. See [scalar type specifications](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#scalar-types).
+
+### Be aware of type conversions
+
+Automatic type conversions can sometimes happen, unnoticed. The most common case is when the value type of a tensor passed through *LibraryLink* is not the same as what is declared in the argument. For example, 
+
+    auto some_function(const wll::list<float>&);
+
+Because real numbers in Wolfram Language are implemented as `double`, a tensor of `float` would require a copy of the original tensor. *wll-interface* thinks that you intend to do so, and will actually copy the tensors. 
+
+Try to avoid such confusing argument types, and use the following instead: 
+
+    auto some_function(wll::list<float>);         // do make a copy, single precision is enough
+    auto some_function(const wll::list<double>&); // A const-ref to whatever is passed
+
+## Access elements of tensors and sparse arrays
+
+The elements of `wll::tensor` and `wll::sparse_array` are accessed by the same methods, *i.e.* `.at(...)` and `.operator()(...)`. But they have different return types when the object is not constant, thus require special attentions. 
+
+In the following examples, the usages of accessing tensor elements are compared with those of accessing sparse array elements. 
+
+**Non-constant `wll::tensor<int, 2>`**
+
+    int   u0 = t(2, 3);        // okay
+    auto  u2 = t(2, 3);        // okay, u2 is int
+    int&  u1 = t(2, 3);        // okay
+
+**Constant `wll::tensor<int, 2>`**
+
+    int        u4 = ct(2, 3);  // okay
+    int&       u5 = ct(2, 3);  // error, r-value bind to non-const l-value reference
+    const int& u6 = ct(2, 3);  // okay, const l-value reference
+
+**Non-constant `wll::sparse_array<int, 2>`**
+
+    int   v0 = s(2, 3);        // okay
+    auto  v1 = s(2, 3);        // okay, v1 is a reference to s(2, 3)
+    int&  v1 = s(2, 3);        // error, r-value bind to non-const l-value reference
+
+**Constant `wll::sparse_array<int, 2>`**
+
+    int        v4 = cs(2, 3);  // okay, u4 is initialized with the value of ct(2, 3)
+    int&       v5 = cs(2, 3);  // error, r-value bind to non-const l-value reference
+    const int& v6 = ct(2, 3);  // okay, const l-value reference
+
+The behavior of non-constant `wll::sparse_array` is not as predicted because of the special data storage format. (A similar case is [`std::vector<bool>`](https://en.cppreference.com/w/cpp/container/vector_bool "std::vector<bool> - cppreference.com") in C++ STL.) The reference to an element in sparse arrays is not of type `value_type&` but `wll::sparse_array<T,R>::reference`, a type that can either represent an explicit value in the sparse array, or a position with no explicit value. `operator=` and `operator value_type` is overloaded for this `::reference` type in order to make it *looks like* a reference type, but it is a non-reference type after all, and it does not have *address-of* operator. 
 
