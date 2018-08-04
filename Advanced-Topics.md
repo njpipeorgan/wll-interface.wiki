@@ -1,14 +1,11 @@
-On the page, we are going to cover several advanced topics. These topics may involve performance issues, and the caveats of *LibraryLink* and *wll-interface*. 
+On this page, we are going to cover several advanced topics. These topics may involve performance issues, and the caveats of *LibraryLink* and *wll-interface*. 
 
-# Contents
+### List of the topics
 
 * [Pass tensors by reference](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics/#pass-tensors-by-reference)
 * [Avoid extra tensor copies](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics#avoid-extra-tensor-copies)
 * [Access element of tensors and sparse arrays](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics#access-elements-of-tensors-and-sparse-arrays)
 * ...
-
-
-# Topics
 
 ## Pass tensors by reference
 
