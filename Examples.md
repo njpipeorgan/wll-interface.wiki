@@ -1,4 +1,4 @@
-### List of examples
+### List of the examples
 
 * [Sum of an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sum-of-an-array)
 * [Sort an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sort-an-array)
