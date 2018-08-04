@@ -4,7 +4,7 @@
 * [Sort an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sort-an-array)
 * [Throw exceptions](https://github.com/njpipeorgan/wll-interface/wiki/Examples#throw-exceptions)
 * [Generate an array of random numbers](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-an-array-of-random-numbers)
-* [Generate a sparse identity matrix]()
+* [Generate a sparse identity matrix](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-a-sparse-identity-matrix)
 
 ## Examples
 
