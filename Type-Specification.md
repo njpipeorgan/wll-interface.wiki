@@ -1,6 +1,6 @@
 # Overview
 
-Currently, *wll-interface* support two categories of types: [scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#scalar-types) and [tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#tensor-types). Other types that are supported by *LibraryLink*, *e.g.* sparse arrays, will be added to *wll-interface* later. 
+*wll-interface* supports three categories of types: [scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#scalar-types), [tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#tensor-types), and [sparse array types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#sparse-array-types). 
 
 Schematically, a *LibraryLink* function takes a fixed number of arguments (zero or more), and return one result. The types of the arguments and the result have to be specified both in the C++ source code and in Wolfram Language where the function is loaded. In C++ source code, the function should be declared as
 
@@ -88,3 +88,22 @@ Now we are ready to complete our `sum` function. The C++ source code is as follo
         return result;
     }
     DEFINE_WLL_FUNCTION(sum)             // defines LibraryLink function "wll_sum"
+
+
+# Sparse array types 
+
+Similar to tensor types, *wll-interface* provides a template class `wll::sparse_array` to handle all *LibraryLink* sparse array objects, which have two fixed properties, **type** and **rank**, just like `wll::tensor`.
+
+## Storage format
+
+`wll::sparse_array` uses the same storage format, [Compressed Sparse Row (CSR)](https://en.wikipedia.org/wiki/Sparse_matrix#Compressed_sparse_row_(CSR,_CRS_or_Yale_format) "Sparse matrix - Wikipedia"), as is implemented by Wolfram Language. 
+
+Four methods of `wll::sparse_array` can be called to retrieve the internal data: 
+
+| Method                   | Return type       | Meaning                                             |
+|--------------------------|-------------------|-----------------------------------------------------|
+| `.implicit_value()`      | value_type        | the implicit value                                  |
+| `.row_indices_pointer()` | const size_t*     | the pointer to the first element of row indices     |
+| `.columns_pointer()`     | const _column_t*  | the pointer to the first element of columns         |
+| `.values_pointer()`      | const value_type* | the pointer to the first element of explicit values |
+
