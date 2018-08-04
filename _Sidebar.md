@@ -6,6 +6,7 @@
 * [Type Specification](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification)
   * [Scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#scalar-types)
   * [Tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#tensor-types)
+  * [Sparse array types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#sparse-array-types)
 * [Advanced Topics](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics)
 * [Examples](https://github.com/njpipeorgan/wll-interface/wiki/Examples)
 * [FAQ](https://github.com/njpipeorgan/wll-interface/wiki/FAQ)
