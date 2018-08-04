@@ -1,4 +1,4 @@
-## List of examples
+### List of examples
 
 * [Sum of an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sum-of-an-array)
 * [Sort an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sort-an-array)
@@ -6,7 +6,7 @@
 * [Generate an array of random numbers](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-an-array-of-random-numbers)
 * [Generate a sparse identity matrix](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-a-sparse-identity-matrix)
 
-## Examples
+***
 
 ### Sum of an array
 C++
