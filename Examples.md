@@ -4,6 +4,7 @@
 * [Sort an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sort-an-array)
 * [Throw exceptions](https://github.com/njpipeorgan/wll-interface/wiki/Examples#throw-exceptions)
 * [Generate an array of random numbers](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-an-array-of-random-numbers)
+* [Generate a sparse identity matrix]()
 
 ## Examples
 
@@ -88,10 +89,36 @@ C++
 
 *Mathematica*
 
-    rand = LibraryFunctionLoad[(*libpath*), "wll_uniform_rand", {{Integer, 1}, Integer}, {Integer, 1}];
+    rand = LibraryFunctionLoad[(*libpath*), "wll_uniform_rand", 
+               {{Integer, 1}, Integer}, {Integer, 1}];
 
 Generate 10 random integers between 1 and 6: 
 
     rand[{1, 6}, 10]
+
+***
+
+### Generate a sparse identity matrix
+C++
+
+    #include "wll_interface.h"
+
+    wll::sparse_array<double, 2> sparse_identity(size_t size)
+    {
+        wll::sparse_array<double, 2> identity({size, size});
+        for (size_t i = 0; i < size; ++i)
+            identity(i, i) = 1.0;
+        return identity;
+    }
+    DEFINE_WLL_FUNCTION(sparse_identity)
+
+*Mathematica*
+
+    identity = LibraryFunctionLoad[(*libpath*), "wll_sparse_identity", 
+                   {Integer}, LibraryDataType[SparseArray]];
+
+Generate a 10×10 sparse identity matrix: 
+
+    identity[10]
 
 ***
