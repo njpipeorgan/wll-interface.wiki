@@ -92,7 +92,7 @@ Now we are ready to complete our `sum` function. The C++ source code is as follo
 
 # Sparse array types 
 
-Similar to tensor types, *wll-interface* provides a template class `wll::sparse_array` to handle all *LibraryLink* sparse array objects, which have two fixed properties, **type** and **rank**, just like `wll::tensor`.
+*wll-interface* provides a template class `wll::sparse_array` to handle all *LibraryLink* sparse array objects, which have two fixed properties, **type** and **rank**, just like `wll::tensor`.
 
 ## Storage format
 
@@ -107,3 +107,28 @@ Four methods of `wll::sparse_array` can be called to retrieve the internal data:
 | `.columns_pointer()`     | `const _column_t*`  | pointer to the columns array         |
 | `.values_pointer()`      | `const value_type*` | pointer to the explicit values array |
 
+The *i*-th element (starting from 0) of **row indices array** stores the number of explicit elements before the end of the *i*-th row. **Columns array** stores the column parts (all but the first index) of the explicit elements in order. **Explicit values array** stores the values of explicit elements in order. Note that 1-dimensional arrays are stored by CSR as if they are 1×*N* matrices. 
+
+## Accessing
+
+`wll::sparse_array` have the same methods as `wll::tensor` to accessing the elements. But their return types are not the same, and they have slightly different usages on non-constant sparse arrays. In short, when define an identifier to be the reference to an element in sparse arrays, `auto` should be used (instead of `auto&`). For example, 
+
+    wll::sparse_array<int, 2> s({10, 10}); // a 10*10 sparse array
+    
+    auto e = s(2, 3);   // e is a reference to s(2, 3), then
+    e = 5;              // change the value of s(2, 3) to 5;
+                        // or simply, 
+    s(2, 3) = 12;       // change it to 12 instead.
+
+
+## Convert to and from tensors
+
+We can construct a sparse array from a tensor of the same value type and rank. For example, 
+
+    wll::tensor<int, 3> t0({4, 5, 6});
+    wll::sparse_array<int, 3> s0(t0);
+
+And convert a sparse array back to a tensor. For example, 
+
+    wll::sparse_array<double, 2> s1({8, 8});
+    wll::tensor<double, 2> t1(s1);
