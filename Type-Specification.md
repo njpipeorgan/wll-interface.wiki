@@ -53,7 +53,7 @@ or equivalently:
 
     double sum(wll::tensor<double, 1> input);
 
-In Wolfram Language, a tensor type is represented by `{ElementType, Rank}`, therefore, the `sum` function is loaded as: 
+In Wolfram Language, a tensor type is represented by `{type, rank}`, therefore, the `sum` function is loaded as: 
 
     LibraryFunctionLoad[(*libpath*), "wll_sum", { {Real, 1} }, Real]
 
@@ -93,6 +93,8 @@ Now we are ready to complete our `sum` function. The C++ source code is as follo
 # Sparse array types 
 
 *wll-interface* provides a template class `wll::sparse_array` to handle all *LibraryLink* sparse array objects, which have two fixed properties, **type** and **rank**, just like `wll::tensor`.
+
+In Wolfram Language, a sparse array is represented as `LibraryDataType[SparseArray, type, rank]`, or as simple as `LibraryDataType[SparseArray]` when we do not care about its value type and rank, *e.g.* as the return type. 
 
 ## Storage format
 
