@@ -100,10 +100,10 @@ Similar to tensor types, *wll-interface* provides a template class `wll::sparse_
 
 Four methods of `wll::sparse_array` can be called to retrieve the internal data: 
 
-| Method                   | Return type         | Meaning                        |
-|--------------------------|---------------------|--------------------------------|
-| `.implicit_value()`      | `value_type`        | the implicit value             |
-| `.row_indices_pointer()` | `const size_t*`     | the pointer to row indices     |
-| `.columns_pointer()`     | `const _column_t*`  | the pointer to columns         |
-| `.values_pointer()`      | `const value_type*` | the pointer to explicit values |
+| Method                   | Return type         | Meaning                              |
+|--------------------------|---------------------|--------------------------------------|
+| `.implicit_value()`      | `value_type`        | the implicit value                   |
+| `.row_indices_pointer()` | `const size_t*`     | pointer to the row indices array     |
+| `.columns_pointer()`     | `const _column_t*`  | pointer to the columns array         |
+| `.values_pointer()`      | `const value_type*` | pointer to the explicit values array |
 
