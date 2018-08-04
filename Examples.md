@@ -8,7 +8,7 @@
 
 ***
 
-### Sum of an array
+## Sum of an array
 C++
 
     #include <numeric>
@@ -26,7 +26,7 @@ C++
 
 ***
 
-### Sort an array
+## Sort an array
 C++
 
     #include <algorithm>
@@ -45,7 +45,7 @@ C++
 
 ***
 
-### Throw exceptions
+## Throw exceptions
 C++
 
     #include "wll_interface.h"
@@ -70,7 +70,7 @@ Try dividing by zero:
 
 ***
 
-### Generate an array of random numbers
+## Generate an array of random numbers
 C++
 
     #include <random>
@@ -98,7 +98,7 @@ Generate 10 random integers between 1 and 6:
 
 ***
 
-### Generate a sparse identity matrix
+## Generate a sparse identity matrix
 C++
 
     #include "wll_interface.h"
