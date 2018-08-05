@@ -89,7 +89,7 @@ Because real numbers in Wolfram Language are implemented as `double`, a tensor o
 
 Try to avoid such confusing argument types, and use the following instead: 
 ```C++
-auto some_function(wll::list<float>);         // do make a copy, single precision is enough
+auto some_function(wll::list<float>);         // do make a copy, use single precision
 auto some_function(const wll::list<double>&); // A const-ref to whatever is passed
 ```
 ## Access elements of tensors and sparse arrays
@@ -100,27 +100,27 @@ In the following examples, the usages of accessing tensor elements are compared 
 
 **Non-constant `wll::tensor<int, 2>`**
 ```C++
-    int   u0 = t(2, 3);        // okay
-    auto  u2 = t(2, 3);        // okay, u2 is int
-    int&  u1 = t(2, 3);        // okay
+int   u0 = t(2, 3);        // okay
+auto  u2 = t(2, 3);        // okay, u2 is int
+int&  u1 = t(2, 3);        // okay
 ```
 **Constant `wll::tensor<int, 2>`**
 ```C++
-    int        u4 = ct(2, 3);  // okay
-    int&       u5 = ct(2, 3);  // error, r-value bind to non-const l-value reference
-    const int& u6 = ct(2, 3);  // okay, const l-value reference
+int        u4 = ct(2, 3);  // okay
+int&       u5 = ct(2, 3);  // error, r-value bind to non-const l-value reference
+const int& u6 = ct(2, 3);  // okay, const l-value reference
 ```
 **Non-constant `wll::sparse_array<int, 2>`**
 ```C++
-    int   v0 = s(2, 3);        // okay
-    auto  v1 = s(2, 3);        // okay, v1 is a reference to s(2, 3)
-    int&  v1 = s(2, 3);        // error, r-value bind to non-const l-value reference
+int   v0 = s(2, 3);        // okay
+auto  v1 = s(2, 3);        // okay, v1 is a reference to s(2, 3)
+int&  v1 = s(2, 3);        // error, r-value bind to non-const l-value reference
 ```
 **Constant `wll::sparse_array<int, 2>`**
 ```C++
-    int        v4 = cs(2, 3);  // okay, u4 is initialized with the value of ct(2, 3)
-    int&       v5 = cs(2, 3);  // error, r-value bind to non-const l-value reference
-    const int& v6 = ct(2, 3);  // okay, const l-value reference
+int        v4 = cs(2, 3);  // okay, u4 is initialized with the value of ct(2, 3)
+int&       v5 = cs(2, 3);  // error, r-value bind to non-const l-value reference
+const int& v6 = ct(2, 3);  // okay, const l-value reference
 ```
 The behavior of non-constant `wll::sparse_array` is not as predicted because of the special data storage format. (A similar case is [`std::vector<bool>`](https://en.cppreference.com/w/cpp/container/vector_bool "std::vector<bool> - cppreference.com") in C++ STL.) The reference to an element in sparse arrays is not of type `value_type&` but `wll::sparse_array<T,R>::reference`, a type that can either represent an explicit value in the sparse array, or a position with no explicit value. `operator=(const value_type&)` and `operator value_type()` is overloaded for this `::reference` type in order to make it *looks like* a reference type, but it is a non-reference type after all, and it does not have *address-of* operator. 
 
