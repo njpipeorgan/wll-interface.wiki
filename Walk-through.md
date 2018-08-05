@@ -20,7 +20,7 @@ Second, we manage the properties of our project and include *wll-interface* into
 ```
 /std:c++17 /I "[your Mathematica C/C++ IncludeFiles directory]"
 ```
-For example, if you install *Mathematica* under `C:\Program Files\Wolfram Research\Mathematica\11.3`, you might enter: 
+For example, if `C:\Program Files\Wolfram Research\Mathematica\11.3` is where you install *Mathematica*, you might enter: 
 ``` 
 /std:c++17 /I "C:\Program Files\Wolfram Research\Mathematica\11.3\SystemFiles\IncludeFiles\C"
 ```
