@@ -8,6 +8,7 @@
   * [Tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#tensor-types)
   * [Sparse array types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#sparse-array-types)
   * [Object initialization](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#object-initialization)
+* [Error Handling](https://github.com/njpipeorgan/wll-interface/wiki/Error-Handling)
 * [Advanced Topics](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics)
 * [Examples](https://github.com/njpipeorgan/wll-interface/wiki/Examples)
 * [FAQ](https://github.com/njpipeorgan/wll-interface/wiki/FAQ)
