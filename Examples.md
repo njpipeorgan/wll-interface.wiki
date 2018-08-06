@@ -5,6 +5,7 @@
 * [Throw exceptions](https://github.com/njpipeorgan/wll-interface/wiki/Examples#throw-exceptions)
 * [Generate an array of random numbers](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-an-array-of-random-numbers)
 * [Generate a sparse identity matrix](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-a-sparse-identity-matrix)
+* [Initialize tensor / sparse array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#initialize-tensor--sparse-array)
 
 ***
 
@@ -120,3 +121,16 @@ Generate a 10×10 sparse identity matrix:
 identity[10]
 ```
 ***
+
+## Initialize tensor / sparse array
+C++
+```C++
+// initialize a tensor with an array of values
+wll::matrix<int> tensor3({ }, {{1,0,0}, {0,1,0}, {0,0,1}} );
+
+// initialize a sparse array with a list of position->value rules
+wll::sparse_array<int, 2> sparse3({ }, {
+        wll::pos(0,0) = 1, 
+        wll::pos(1,1) = 1, 
+        wll::pos(2,2) = 1 });
+```
