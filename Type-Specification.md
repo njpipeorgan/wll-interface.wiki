@@ -63,14 +63,6 @@ wll::tensor<int, 3> mytensor({4, 6, 2});
 ```
 declares a 3-dimensional tensor of integers with dimensions 4×6×2 and initializes it with zeros. To get the dimensions information of a tensor, use `.dimension(level)` method. Here `mytensor.dimension(0)` gives 4, while `mytensor.dimension(2)` gives 2. 
 
-If we want to construct a tensor with initial values, we can write it as the second argument. As long as the array of initial values is rectangular, we can leave the list of dimensions blank, and let it be automatically deduced, *e.g.* 
-```C++
-wll::matrix<int> mat3({ }, {{1,0,0}, {0,1,0}, {0,0,1}} );  // a 3×3 matrix
-```
-The types of the initial values should always be the same, but this type can be different from the declared value type of the tensor. We can declare the above matrix with `double` instead, 
-```C++
-wll::matrix<double> mat3({ }, {{1,0,0}, {0,1,0}, {0,0,1}} );  // convert to double's
-```
 In addition, when a tensor is passed from Wolfram Language, *wll-interface* will fetch its dimensions using *LibraryLink* APIs, and construct the tensor. For instance, if a tensor of 10 real numbers is passed from Wolfram Language to our `sum` function in the previous section, `input` will be automatically initialized to store those 10 real numbers. 
 
 ## Accessing
