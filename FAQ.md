@@ -7,7 +7,7 @@ Evaluate the following expression in *Mathematica*:
 ---
 
 #### How do I debug the *LibraryLink* function code?
-*LibraryLink* functions are dynamically linked by the Wolfram Kernel. Evaluate `$ProcessID` in *Mathematica* to get the ID of the running Wolfram Kernel, and attach the debugger to the Wolfram Kernel process. For a step by step guide of debugging using Visual Studio, refer to [How to debug](https://github.com/njpipeorgan/wll-interface/wiki/Error-Handling#how-to-debug).
+*LibraryLink* functions are dynamically linked by the Wolfram Kernel. Evaluate `$ProcessID` in *Mathematica* to get the ID of the running Wolfram Kernel, and attach the debugger to the Wolfram Kernel process. 
 
 ---
 
