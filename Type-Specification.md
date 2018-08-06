@@ -1,4 +1,4 @@
-*wll-interface* supports three categories of types: [scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#scalar-types), [tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#tensor-types), and [sparse array types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#sparse-array-types). 
+*wll-interface* supports three categories of types: [scalar types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#scalar-types), [tensor types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#tensor-types), and [sparse array types](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#sparse-array-types). The objects of these types are passed through *LibraryLink* from and to Wolfram Language. (Refer to [object initialization](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification/#object-initialization) for how to initialize tensors and sparse arrays on C++ side.)
 
 Schematically, a *LibraryLink* function takes a fixed number of arguments (zero or more), and return one result. The types of the arguments and the result have to be specified both in the C++ source code and in Wolfram Language where the function is loaded. In C++ source code, the function should be declared as
 ```C++
@@ -132,3 +132,39 @@ And convert a sparse array back to a tensor. For example,
 wll::sparse_array<double, 2> s1({8, 8});
 wll::tensor<double, 2> t1(s1);
 ```
+
+# Object Initialization
+
+## Tensors
+
+We have talked about how to construct a tensor by giving dimensions. But we sometimes want to initialize it with values other than zero. To do this, we can write the initial values as the second argument, *e.g.*
+```C++
+wll::list<int> mat3({8}, {3,1,4,1,5,9,2,6} );  // a list of int's
+```
+As long as the array of initial values is rectangular, we can leave the list of dimensions blank, letting it be automatically deduced, *e.g.* 
+```C++
+wll::matrix<int> mat3({ }, {{1,0,0}, {0,1,0}, {0,0,1}} );  // a 3×3 matrix
+```
+The types of the initial values should always be the same, but this type can be different from the declared value type of the tensor. We can declare the above matrix with `double` instead, 
+```C++
+wll::matrix<double> mat3({ }, {{1,0,0}, {0,1,0}, {0,0,1}} );  // convert to double's
+```
+
+## Sparse arrays
+
+Sparse arrays have a different syntax to do initialization. Similar to Wolfram Language, we give a list of *position* to *value* rules as the second argument, where a rule is written as
+```C++
+wll::pos(i1, i2, ...) = val
+```
+meaning that the value should be `val` on the `{i0, i1, ...}` position of the sparse array. 
+
+Here, as an example, we construct a 3×3 identity matrix as a sparse array (feel free to `using namespace wll;` to avoid repeating `wll::`), 
+```C++
+wll::sparse_array<int, 2> sparse3({ }, {wll::pos(0,0) = 1, wll::pos(1,1) = 1, wll::pos(2,2) = 1} );
+```
+If we do not give the dimensions of the sparse array (leave it blank), it will take the smallest size that can hold the values in the list of rules (3×3 as in the example). 
+
+Note that the rules are applied to the sparse array in order. Therefore, if the list has duplicate rules in terms of positions, only the last one is effective: 
+```C++
+wll::sparse_array<int, 1> s({10}, {wll::pos(8) = 5, wll::pos(8) = 3, wll::pos(8) = 6} );  // s(8) == 6
+
