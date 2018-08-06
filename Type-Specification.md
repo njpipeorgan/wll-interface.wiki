@@ -160,11 +160,17 @@ meaning that the value should be `val` on the `{i0, i1, ...}` position of the sp
 
 Here, as an example, we construct a 3×3 identity matrix as a sparse array (feel free to `using namespace wll;` to avoid repeating `wll::`), 
 ```C++
-wll::sparse_array<int, 2> sparse3({ }, {wll::pos(0,0) = 1, wll::pos(1,1) = 1, wll::pos(2,2) = 1} );
+wll::sparse_array<int, 2> sparse3({ }, {
+        wll::pos(0,0) = 1, 
+        wll::pos(1,1) = 1, 
+        wll::pos(2,2) = 1 });
 ```
 If we do not give the dimensions of the sparse array (leave it blank), it will take the smallest size that can hold the values in the list of rules (3×3 as in the example). 
 
 Note that the rules are applied to the sparse array in order. Therefore, if the list has duplicate rules in terms of positions, only the last one is effective: 
 ```C++
-wll::sparse_array<int, 1> s({10}, {wll::pos(8) = 5, wll::pos(8) = 3, wll::pos(8) = 6} );  // s(8) == 6
-
+wll::sparse_array<int, 2> s({10, 10}, {
+        wll::pos(2, 3) = 5, 
+        wll::pos(2, 3) = 1, 
+        wll::pos(2, 3) = 6 });     // s(8) == 6
+```
