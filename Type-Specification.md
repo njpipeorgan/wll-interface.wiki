@@ -172,5 +172,5 @@ Note that the rules are applied to the sparse array in order. Therefore, if the 
 wll::sparse_array<int, 2> s({10, 10}, {
         wll::pos(2, 3) = 5, 
         wll::pos(2, 3) = 1, 
-        wll::pos(2, 3) = 6 });     // s(8) == 6
+        wll::pos(2, 3) = 6 });   // s(2, 3) == 6
 ```
