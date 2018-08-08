@@ -1,7 +1,7 @@
 #### Where is *Mathematica* C/C++ IncludeFiles directory?
 Evaluate the following expression in *Mathematica*: 
 ```Mathematica
-    SystemOpen[$InstallationDirectory<>"\\SystemFiles\\IncludeFiles\\C"]
+SystemOpen[$InstallationDirectory<>"\\SystemFiles\\IncludeFiles\\C"]
 ```
 
 ---
