@@ -139,7 +139,7 @@ wll::tensor<double, 2> t1(s1);
 
 We have talked about how to construct a tensor by giving dimensions. But we sometimes want to initialize it with values other than zero. To do this, we can write the initial values as the second argument, *e.g.*
 ```C++
-wll::list<int> mat3({8}, {3,1,4,1,5,9,2,6} );  // a list of int's
+wll::list<int> list8({8}, {3,1,4,1,5,9,2,6} );  // a list of int's
 ```
 As long as the array of initial values is rectangular, we can leave the list of dimensions blank, letting it be automatically deduced, *e.g.* 
 ```C++
