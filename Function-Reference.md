@@ -1,3 +1,7 @@
+List of the functions
+ - 
+
+
 # Classes
 
 ## `class wll::tensor<T, Rank>`
