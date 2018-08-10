@@ -12,7 +12,7 @@ SystemOpen[$InstallationDirectory<>"\\SystemFiles\\IncludeFiles\\C"]
 ***
 
 #### How can I abort the computation of a *LibraryLink* function?
-Whether an abort has been called is checked actively by the *LibraryLink* function. Use [`wll::has_abort()`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#bool-has_abort) function to check the abort state.
+Whether an abort has been called is checked actively by the *LibraryLink* function. Use [`wll::has_abort()`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#bool-has_abort) function to check the abort state if a function is going to run for a long time.
 
 ***
 
