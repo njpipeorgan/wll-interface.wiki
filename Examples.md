@@ -4,7 +4,7 @@
 * [Sort an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sort-an-array)
 * [Throw exceptions](https://github.com/njpipeorgan/wll-interface/wiki/Examples#throw-exceptions)
 * [Generate an array of random numbers](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-an-array-of-random-numbers)
-* [Transpose a matrix]()
+* [Transpose a matrix](https://github.com/njpipeorgan/wll-interface/wiki/Examples#transpose-a-matrix)
 * [Generate a sparse identity matrix](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-a-sparse-identity-matrix)
 * [Initialize tensor / sparse array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#initialize-tensor--sparse-array)
 
