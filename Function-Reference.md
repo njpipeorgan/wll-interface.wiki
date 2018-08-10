@@ -1,5 +1,21 @@
-## List of the functions
- - 
+### List of the functions
+#### Functions
+ - [`has_abort`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#bool-has_abort)
+ - [`log_stringstream_t::operator<<`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#stdostream-log_stringstream_toperatorany)
+ - [`"wll_exception_msg"`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_exception_msg)
+ - [`"wll_log_content"`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_log_content)
+ - [`"wll_log_clear"`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_log_clear)
+#### Member functions
+ - [`tensor<T,R>::tensor`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensortrtensor_dims_t-memory_type) (8 constructors)
+ - [`tensor<T,R>::operator=`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensor-tensortroperatorconst-tensor) (4 copy operators)
+ - [`tensor<T,R>::clone`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensor-tensortrclonememory_type-const)
+ - [`tensor<T,R>::size`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-tensortrsize-const)
+ - [`tensor<T,R>::dimensions`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-tensortrdimensions-const)
+ - [`tensor<T,R>::dimension`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-tensortrdimension-const)
+ - [`tensor<T,R>::data`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#_ptr_t-tensortrdata) (const and non-const)
+ - [``]
+#### Macros
+
 
 
 ## Functions
@@ -19,7 +35,7 @@
  - This is a *LibraryLink* function, which is loaded by the Wolfram Kernel.
  - When it is called, it will return the log content as a string. 
 
-#### `"wll_log_content"`
+#### `"wll_log_clear"`
  - This is a *LibraryLink* function, which is loaded by the Wolfram Kernel.
  - When it is called, it will clear all log content. 
 
