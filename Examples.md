@@ -4,6 +4,7 @@
 * [Sort an array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#sort-an-array)
 * [Throw exceptions](https://github.com/njpipeorgan/wll-interface/wiki/Examples#throw-exceptions)
 * [Generate an array of random numbers](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-an-array-of-random-numbers)
+* [Transpose a matrix]()
 * [Generate a sparse identity matrix](https://github.com/njpipeorgan/wll-interface/wiki/Examples#generate-a-sparse-identity-matrix)
 * [Initialize tensor / sparse array](https://github.com/njpipeorgan/wll-interface/wiki/Examples#initialize-tensor--sparse-array)
 
@@ -25,7 +26,6 @@ DEFINE_WLL_FUNCTION(sum)
 ```Mathematica
 sum = LibraryFunctionLoad[(*libpath*), "wll_sum", {{Real, 1, "Constant"}}, Real];
 ```
-***
 
 ## Sort an array
 C++
@@ -44,7 +44,6 @@ DEFINE_WLL_FUNCTION(sort)
 ```Mathematica
 sort = LibraryFunctionLoad[(*libpath*),"wll_sort", {{Real, 1}}, {Real, 1}];
 ```
-***
 
 ## Throw exceptions
 C++
@@ -69,7 +68,6 @@ Try dividing by zero:
 intdiv[12, 0]   (* 12/0 *)
 exception[]     (* show the recent exception*)
 ```
-***
 
 ## Generate an array of random numbers
 C++
@@ -96,7 +94,28 @@ Generate 10 random integers between 1 and 6:
 ```Mathematica
 rand[{1, 6}, 10]
 ```
-***
+
+## Transpose a matrix
+C++
+```C++
+#include "wll_interface.h"
+
+wll::matrix<double> transpose(const wll::matrix<double>& mat)
+{
+    wll::matrix<double> mat_t({mat.dimension(1), mat.dimension(0)});
+    
+    for (size_t i = 0; i < mat.dimension(0); ++i)
+        for (size_t j = 0; j < mat.dimension(1); ++j)
+            mat_t(j, i) = mat(i, j);
+
+    return mat_t;
+}
+DEFINE_WLL_FUNCTION(transpose)
+```
+Mathematica
+```Mathematica
+transpose = LibraryFunctionLoad[(*libpath*), "wll_transpose", {{Real, 2, "Constant"}}, {Real, 2}];
+```
 
 ## Generate a sparse identity matrix
 C++
@@ -120,7 +139,6 @@ Generate a 10×10 sparse identity matrix:
 ```Mathematica
 identity[10]
 ```
-***
 
 ## Initialize tensor / sparse array
 C++
