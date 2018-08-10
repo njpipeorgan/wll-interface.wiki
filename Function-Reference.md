@@ -6,16 +6,39 @@
  - [`"wll_log_content"`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_log_content)
  - [`"wll_log_clear"`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_log_clear)
 #### Member functions
- - [`tensor<T,R>::tensor`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensortrtensor_dims_t-memory_type) (8 constructors)
- - [`tensor<T,R>::operator=`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensor-tensortroperatorconst-tensor) (4 copy operators)
+ - [`tensor<T,R>` constructors](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensortrtensor_dims_t-memory_type)
+ - [`tensor<T,R>` assignment operators](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensor-tensortroperatorconst-tensor)
  - [`tensor<T,R>::clone`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#tensor-tensortrclonememory_type-const)
  - [`tensor<T,R>::size`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-tensortrsize-const)
  - [`tensor<T,R>::dimensions`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-tensortrdimensions-const)
  - [`tensor<T,R>::dimension`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-tensortrdimension-const)
- - [`tensor<T,R>::data`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#_ptr_t-tensortrdata) (const and non-const)
- - [``]
+ - [`tensor<T,R>::data`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#_ptr_t-tensortrdata)
+ - [`tensor<T,R>::operator==`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#bool-tensortroperatorconst-tensor-const)
+ - [`tensor<T,R>::at`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-tensortratidx-const)
+ - [`tensor<T,R>::operator()`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-tensortroperatoridx-const)
+ - [`tensor<T,R>::operator[]`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-tensortroperatorsize_t-const)
+ - [`tensor<T,R>` iterators](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#_const_ptr_t-tensortrcbegin-const)
+ - [`tensor<T,R>::copy_data_from`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#void-tensortrcopy_data_frominputiter-size_t)
+ - [`tensor<T,R>::copy_data_to`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#void-tensortrcopy_data_toinputiter-size_t)
+ - [`sparse_array<T,R>` constructors](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#sparse_arraytrsparse_array_dims_t-value_type)
+ - [`sparse_array<T,R>` assignment operators`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#sparse_array-sparse_arraytroperatorconst-sparse_array)
+ - [`sparse_array<T,R>::rank`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#constexpr-size_t-sparse_arraytrrank-const)
+ - [`sparse_array<T,R>::size`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-sparse_arraytrsize-const)
+ - [`sparse_array<T,R>::dimensions`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#_dims_t-sparse_arraytrdimensions-const)
+ - [`sparse_array<T,R>::dimension`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#size_t-sparse_arraytrdimensionsize_t-const)
+ - [`sparse_array<T,R>::columns_pointer`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#const-_column_t-sparse_arraytrcolumns_pointer-const)
+ - [`sparse_array<T,R>::values_pointer`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#const-value_type-sparse_arraytrvalues_pointer-const)
+ - [`sparse_array<T,R>::row_indices_pointer`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#const-size_t-sparse_arraytrrow_indices_pointer-const)
+ - [`sparse_array<T,R>::operator==`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#bool-sparse_arraytroperatorconst-sparse_array)
+ - [`sparse_array<T,R>::at`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-sparse_arraytratidx-const)
+ - [`sparse_array<T,R>::operator()`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-sparse_arraytroperatoridx-const)
+ - [`sparse_array<T,R>` iterators](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#const_iterator-sparse_arraytrcbegin-const)
+ - [`sparse_array<T,R>` conversion operator](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#operator-sparse_arraytrtensorvalue_type-_rank-const)
 #### Macros
-
+ - [`DEFINE_WLL_FUNCTION`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#define_wll_functionfn)
+ - [`MType_Void`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#mtype_void)
+ - [`WLL_DEBUG_EXECUTE`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_debug_executeexpr)
+ - [`WLL_ASSERT`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#wll_assertexpr)
 
 
 ## Functions
@@ -141,10 +164,10 @@
 #### `_ptr_t tensor<T,R>::end()`
  - Returns the begin and end pointer of the tensor, as if it is a 1-dimensional array.
 
-#### void tensor<T,R>::copy_data_from(InputIter, size_t)
+#### `void tensor<T,R>::copy_data_from(InputIter, size_t)`
  - Copies the data from the input iterator, with an *optional* size. If the size is specified, it should be equal to the flattened size of the tensor. 
 
-#### void tensor<T,R>::copy_data_to(OutputIter, size_t)
+#### `void tensor<T,R>::copy_data_to(OutputIter, size_t)`
  - Copies the data to the output iterator, with an *optional* size. If the size is specified, it should be equal to the flattened size of the tensor. 
 
 #### `sparse_array<T,R>::sparse_array(_dims_t, value_type)`
