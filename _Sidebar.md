@@ -10,5 +10,6 @@
   * [Object initialization](https://github.com/njpipeorgan/wll-interface/wiki/Type-Specification#object-initialization)
 * [Error Handling](https://github.com/njpipeorgan/wll-interface/wiki/Error-Handling)
 * [Advanced Topics](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics)
+* [Function Reference](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference)
 * [Examples](https://github.com/njpipeorgan/wll-interface/wiki/Examples)
 * [FAQ](https://github.com/njpipeorgan/wll-interface/wiki/FAQ)
