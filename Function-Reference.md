@@ -33,8 +33,8 @@
  - [`sparse_array<T,R>::at`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-sparse_arraytratidx-const)
  - [`sparse_array<T,R>::operator()`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#value_type-sparse_arraytroperatoridx-const)
  - [`sparse_array<T,R>` iterators](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#const_iterator-sparse_arraytrcbegin-const)
- - [`sparse_array<T,R>::refresh_implicit`]()
- - [`sparse_array<T,R>::transform`]()
+ - [`sparse_array<T,R>::refresh_implicit`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#void-sparse_arraytrrefresh_implicit)
+ - [`sparse_array<T,R>::transform`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#void-sparse_arraytrtransformboolfn)
  - [`sparse_array<T,R>` conversion operator](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#operator-sparse_arraytrtensorvalue_type-_rank-const)
 #### Macros
  - [`DEFINE_WLL_FUNCTION`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#define_wll_functionfn)
@@ -276,7 +276,7 @@
  - It may need to be called when one or more explicit values are set to be the implicit value. 
 
 #### `void sparse_array<T,R>::transform<bool>(Fn)`
- - Transforms all elements in the sparse array by the function. `transform` accepts an *optional* template parameter, indicating whether the ["refresh implicit"]() operation needs to be done (`false` by default). 
+ - Transforms all elements in the sparse array by the function. `transform` accepts an *optional* template parameter, indicating whether the ["refresh implicit"](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#void-sparse_arraytrrefresh_implicit) operation needs to be done (`false` by default). 
  - The transforming function are typically required to be stateless.
 
 #### `operator sparse_array<T,R>::tensor<value_type, _rank>() const`
