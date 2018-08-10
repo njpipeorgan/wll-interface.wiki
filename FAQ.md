@@ -4,12 +4,17 @@ Evaluate the following expression in *Mathematica*:
 SystemOpen[$InstallationDirectory<>"\\SystemFiles\\IncludeFiles\\C"]
 ```
 
----
+***
 
 #### How do I debug the *LibraryLink* function code?
 *LibraryLink* functions are dynamically linked by the Wolfram Kernel. Evaluate `$ProcessID` in *Mathematica* to get the ID of the running Wolfram Kernel, and attach the debugger to the Wolfram Kernel process. 
 
----
+***
+
+#### How can I abort the computation of a *LibraryLink* function?
+Whether an abort has been called is checked actively by the *LibraryLink* function. Use [`wll::has_abort()`](https://github.com/njpipeorgan/wll-interface/wiki/Function-Reference#bool-has_abort) function to check the abort state.
+
+***
 
 #### Why is the tensor not changing, when I pass it by reference?
 Make sure the tensor in Wolfram Language is a packed array of the correct type. 
