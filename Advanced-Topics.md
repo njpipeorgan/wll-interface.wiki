@@ -7,6 +7,8 @@ On this page, we are going to cover several advanced topics. These topics may in
 * [Access element of tensors and sparse arrays](https://github.com/njpipeorgan/wll-interface/wiki/Advanced-Topics#access-elements-of-tensors-and-sparse-arrays)
 * ...
 
+***
+
 ## Pass tensors by reference
 
 When using *wll-interface*, we can consider Wolfram Language as a C++ caller of our function so that the function signature determines how the arguments are passed to the callee. Commonly, an argument can be passed to the callee in the following ways: 
