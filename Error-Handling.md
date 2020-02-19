@@ -30,7 +30,7 @@ In this case, uncaught exceptions will be exposed to the Wolfram Kernel, where t
 
 # Assertions
 
-*wll-interface* will perform checks frequently while it is running. When *wll-interface* detects an error, an exception will often be thrown, or an assertion failure will be triggered. Generally speaking, as assertion failures can cause Wolfram Kernel crashes, they are used to detect errors can be expected and avoided. For this reason, they will only be triggered in the debug mode (`NDEBUG` is not defined). 
+*wll-interface* will perform checks frequently while it is running. When *wll-interface* detects an error, an exception will often be thrown, or an assertion failure will be triggered. Generally speaking, as assertion failures can cause Wolfram Kernel to crash, they are used to detect errors can be expected and avoided. For this reason, they will only be triggered in the debug mode (`NDEBUG` is not defined). 
 
 In the following example, we construct a tensor on C++ side as `shared` (but `shared` tensor can only be possible when construct by `MTensor`), so an assertion failure will crash the Wolfram Kernel. 
 ```C++
