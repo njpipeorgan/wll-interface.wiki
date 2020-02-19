@@ -22,7 +22,7 @@ When using *wll-interface*, we can consider Wolfram Language as a C++ caller of 
 
 ### Wolfram Language → Dynamic library
 
-In the framework of *LibraryLink* communication, tensors that are passed from Wolfram Language follow three memory management possibilities: `Automatic`, `"Constant"`, and `"Shared"`. ([Why is `Manual` ignored?]()) The following table shows how they are matched with C++ type specifications. Even though the argument passing process is more complicate through *LibraryLink*, the *pass-by-what* schematics is followed by *wll-interface*. 
+In the framework of *LibraryLink* communication, tensors that are passed from Wolfram Language follow three memory management possibilities: `Automatic`, `"Constant"`, and `"Shared"`. The following table shows how they are matched with C++ type specifications. Even though the argument passing process is more complicate through *LibraryLink*, the *pass-by-what* schematics is followed by *wll-interface*. 
 
 | Dynamic library (C++)     | Wolfram Language   | Owned by         |
 |---------------------------|--------------------|------------------|
