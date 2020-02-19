@@ -13,14 +13,12 @@ On this page, we are going to cover several advanced topics. These topics may in
 
 When using *wll-interface*, we can consider Wolfram Language as a C++ caller of our function so that the function signature determines how the arguments are passed to the callee. Commonly, an argument can be passed to the callee in the following ways: 
 
-| Pass by            | Callee gets \*    | Can be changed? | Written as    |
-|--------------------|-------------------|-----------------|---------------|
-| value              | copy of the value | Yes             | `Type`        |
-| constant value     | copy of the value | No              | `const Type`  |
-| reference          | argument itself   | Yes             | `Type&`       |
-| constant reference | argument itself   | No              | `const Type&` |
-
-\* in a schematic sense
+| Pass by            | Callee gets (semantically) | Can be changed? | Written as    |
+|--------------------|----------------------------|-----------------|---------------|
+| value              | copy of the value          | Yes             | `Type`        |
+| constant value     | copy of the value          | No              | `const Type`  |
+| reference          | argument itself            | Yes             | `Type&`       |
+| constant reference | argument itself            | No              | `const Type&` |
 
 ### Wolfram Language → Dynamic library
 
