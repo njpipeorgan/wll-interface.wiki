@@ -72,7 +72,7 @@ mylib = CreateLibrary[src, "wll_sort"(* name of the library, can be anything *),
   "LibraryDirectories" -> {}
 ]
 ```
-`"Libraries" and "LibraryDirectories" can be used to specify dependencies on external libraries. Since `std::sort` is compiled with the function `sort`, we do not need to specify any dependency. 
+`"Libraries"` and `"LibraryDirectories"` can be used to specify dependencies on external libraries. Since `std::sort` is compiled with the function `sort`, we do not need to specify any dependency. 
 
 Finally, we load the function into *Mathematica*, and use it. 
 ```Mathematica
