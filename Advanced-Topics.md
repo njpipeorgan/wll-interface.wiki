@@ -22,16 +22,16 @@ When using *wll-interface*, we can consider Wolfram Language as a C++ caller of 
 
 ### Wolfram Language → Dynamic library
 
-In the framework of *LibraryLink* communication, tensors that are passed from Wolfram Language follow three memory management possibilities: `Automatic`, `"Constant"`, and `"Shared"`. The following table shows how they are matched with C++ type specifications. Even though the argument passing process is more complicate through *LibraryLink*, the *pass-by-what* schematics is followed by *wll-interface*. 
+In the framework of *LibraryLink* communication, tensors that are passed from Wolfram Language follow three memory management possibilities: `Automatic`, `"Constant"`, and `"Shared"`. The following table shows how they are matched with C++ type specifications.
 
 | Dynamic library (C++)     | Wolfram Language   | Owned by         |
 |---------------------------|--------------------|------------------|
-| `wll::tensor<T,R>`        | `{T,R,Automatic}`  | Wolfram Language |
-| `const wll::tensor<T,R>`  | `{T,R,"Constant"}` | Wolfram Language |
-| `wll::tensor<T,R>&`       | `{T,R,"Shared"}`   | Both sides       |
-| `const wll::tensor<T,R>&` | `{T,R,"Constant"}` | Wolfram Language |
+| `wll::tensor<T,R>`        | `{T,R,Automatic}`  | Wolfram Kernel   |
+| `const wll::tensor<T,R>`  | `{T,R,"Constant"}` | Wolfram Kernel   |
+| `wll::tensor<T,R>&`       | `{T,R,"Shared"}`   | both sides       |
+| `const wll::tensor<T,R>&` | `{T,R,"Constant"}` | Wolfram Kernel   |
 
-For example, if we are implementing a summation function `sum`, we should choose pass-by-const-reference. Because we are not going to change the content of the input list so that it does not need to be copied. The function signature should look like:
+For example, if we are implementing a function doing summation of a list, we should choose pass-by-const-reference. Because we are not going to change the content of the input list so that it does not need to be copied. The function signature should look like:
 ```C++
 double sum(const wll::list<double>&);
 ```
